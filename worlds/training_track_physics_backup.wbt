@@ -1,0 +1,128 @@
+#VRML_SIM R2027a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/vehicles/protos/bmw/BmwX5.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/devices/sick/protos/SickLms291.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/solids/protos/SolidBox.proto"
+
+WorldInfo {
+  basicTimeStep 10
+}
+Viewpoint {
+  orientation 0.578289765752473 0.09379665216314659 -0.8104215784818017 2.8801959910281987
+  position 35.80051325181475 13.734496155018002 71.96571544232778
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+DEF GROUND Solid {
+  translation 0 0 -0.11
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.25 0.4 0.2
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 80 40 0.2
+      }
+    }
+  ]
+  boundingObject Box {
+    size 80 40 0.2
+  }
+}
+DEF ROAD Solid {
+  translation 0 0 -0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.25 0.25 0.25
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 50 10 0.02
+      }
+    }
+  ]
+  boundingObject Box {
+    size 50 10 0.02
+  }
+}
+DEF LEFT_BOUNDARY Pose {
+  translation 0 -4.8 0.005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 50 0.1 0.01
+      }
+    }
+  ]
+}
+DEF RIGHT_BOUNDARY Pose {
+  translation 0 4.8 0.005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 50 0.1 0.01
+      }
+    }
+  ]
+}
+DEF CENTER_LINE Pose {
+  translation 0 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.8 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 50 0.08 0.01
+      }
+    }
+  ]
+}
+DEF TEST_VEHICLE BmwX5 {
+  translation 20 0 0.317
+  rotation 0.03200603052524283 9.574976477593263e-06 0.9994876757210851 -3.1410012796343603
+  controller "ai_driver"
+  sensorsSlotFront [
+    SickLms291 {
+      translation 0.06 0 0
+    }
+  ]
+  sensorsSlotTop [
+    Camera {
+      translation 0.72 0 -0.05
+      fieldOfView 1
+      width 128
+    }
+  ]
+  sensorsSlotCenter [
+    GPS {
+    }
+    Gyro {
+    }
+    Display {
+      width 200
+      height 150
+    }
+  ]
+}
+DEF OBSTACLE SolidBox {
+  translation 5 -12 1
+}
